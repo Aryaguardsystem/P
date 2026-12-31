@@ -54,7 +54,26 @@
             text-align: center;
             padding: 15px 0;
         }
-    </style>
+    
+    .contact-links {
+      padding: 28px 20px;
+      text-align: center;
+      background: #fff;
+    }
+    .contact-links h2 { margin: 0 0 16px; color: #1a237e; font-size: 1.25rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .contact-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-width: 135px; padding: 12px 18px; border-radius: 9px; color: #fff;
+      text-decoration: none; font-weight: bold; transition: filter .2s ease, transform .2s ease; }
+    .contact-btn:hover { filter: brightness(.92); transform: translateY(-2px); }
+    .contact-btn:focus-visible { outline: 3px solid #ff9800; outline-offset: 3px; }
+    .contact-btn .contact-icon { font-size: 1.25rem; line-height: 1; }
+    .telegram-btn { background: #229ed9; }
+    .whatsapp-btn { background: #25a55b; }
+    .sms-btn { background: #5b6472; }
+    @media (max-width: 480px) { .contact-btn { flex: 1 1 100%; max-width: 320px; } }
+
+  </style>
 </head>
 <body>
 
@@ -86,6 +105,22 @@
             <a href="#">مشاهده جزئیات</a>
         </div>
     </div>
+
+    
+  <section class="contact-links" aria-label="راه‌های ارتباطی">
+    <h2>ارتباط با ما</h2>
+    <div class="contact-actions">
+      <a class="contact-btn telegram-btn" href="https://t.me/+989300908581" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در تلگرام">
+        <span class="contact-icon" aria-hidden="true">➤</span><span>تلگرام</span>
+      </a>
+      <a class="contact-btn whatsapp-btn" href="https://wa.me/989300908581" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در واتساپ">
+        <span class="contact-icon" aria-hidden="true">◉</span><span>واتساپ</span>
+      </a>
+      <a class="contact-btn sms-btn" href="sms:+989300908581" aria-label="ارسال پیامک">
+        <span class="contact-icon" aria-hidden="true">✉</span><span>پیامک</span>
+      </a>
+    </div>
+  </section>
 
     <footer>
         <p>&copy; 2025 [نام شرکت شما]</p>

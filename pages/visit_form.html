@@ -6,7 +6,7 @@
     <title>فرم درخواست بازدید - امن نگر</title>
     <style>
         body {
-            font-family: 'Tahoma', sans-serif;
+            font-family: Tahoma, sans-serif;
             background-color: #f4f7f9;
             padding: 20px;
             direction: rtl;
@@ -80,131 +80,214 @@
             font-size: 18px;
             color: #555;
         }
+
+        .contact-links {
+            max-width: 600px;
+            margin: 18px auto 0;
+            padding: 28px 20px;
+            text-align: center;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .contact-links h2 {
+            margin: 0 0 16px;
+            color: #1a237e;
+            font-size: 1.25rem;
+        }
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: auto;
+            min-width: 135px;
+            padding: 12px 18px;
+            border-radius: 9px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: filter .2s ease, transform .2s ease;
+        }
+        .contact-btn:hover {
+            filter: brightness(.92);
+            transform: translateY(-2px);
+        }
+        .contact-btn:focus-visible {
+            outline: 3px solid #ff9800;
+            outline-offset: 3px;
+        }
+        .contact-btn .contact-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .telegram-btn { background: #229ed9; }
+        .whatsapp-btn { background: #25a55b; }
+        .sms-btn { background: #5b6472; }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .container { padding: 20px; }
+            .contact-btn {
+                flex: 1 1 100%;
+                max-width: 320px;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h1>🗓️ درخواست بازدید فنی - امن نگر 🏢</h1>
 
-<div class="container">
-    <h1>🗓️ درخواست بازدید فنی - امن نگر 🏢</h1>
-    
-    <form id="visitForm">
-
-        <!-- بخش تعداد دوربین‌ها -->
-        <div class="form-group">
-            <label for="cams">📹 تعداد دوربین‌ها:</label>
-            <div class="input-container">
-                <input type="number" id="cams" name="cams" min="1" placeholder="تعداد دوربین‌های مورد نظر" required>
-                <span class="input-icon">📹</span>
+        <form id="visitForm">
+            <div class="form-group">
+                <label for="cams">📹 تعداد دوربین‌ها:</label>
+                <div class="input-container">
+                    <input type="number" id="cams" name="cams" min="1"
+                           placeholder="تعداد دوربین‌های مورد نظر" required>
+                    <span class="input-icon">📹</span>
+                </div>
             </div>
-        </div>
 
-        <!-- بخش شماره تماس -->
-        <div class="form-group">
-            <label for="phone">📞 شماره تماس:</label>
-            <div class="input-container">
-                <input type="tel" id="phone" name="phone" pattern="[0-9]{10,11}" placeholder="شماره موبایل 10 یا 11 رقمی" required>
-                <span class="input-icon">📞</span>
+            <div class="form-group">
+                <label for="phone">📞 شماره تماس:</label>
+                <div class="input-container">
+                    <input type="tel" id="phone" name="phone"
+                           pattern="[0-9]{10,11}"
+                           placeholder="شماره موبایل 10 یا 11 رقمی" required>
+                    <span class="input-icon">📞</span>
+                </div>
             </div>
-        </div>
 
-        <!-- بخش محل نصب (چک‌باکس) -->
-        <div class="form-group">
-            <label>🏠 محل نصب:</label>
-            <div class="checkbox-group">
-                <label><input type="checkbox" name="location" value="منزل"> منزل</label>
-                <label><input type="checkbox" name="location" value="کارگاه"> کارگاه</label>
-                <label><input type="checkbox" name="location" value="اداره"> اداره</label>
-                <label><input type="checkbox" name="location" value="باغ"> باغ</label>
+            <div class="form-group">
+                <label>🏠 محل نصب:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="location" value="منزل"> منزل</label>
+                    <label><input type="checkbox" name="location" value="کارگاه"> کارگاه</label>
+                    <label><input type="checkbox" name="location" value="اداره"> اداره</label>
+                    <label><input type="checkbox" name="location" value="باغ"> باغ</label>
+                </div>
             </div>
-        </div>
 
-        <!-- بخش تجهیزات تخصصی (رادیو باتن) -->
-        <div class="form-group">
-            <label>🔧 آیا تمایلی دارید متخصص تجهیزات را برایتان فراهم کند؟</label>
-            <div class="radio-group">
-                <label><input type="radio" name="expertRequest" value="بله" required> بله</label>
-                <label><input type="radio" name="expertRequest" value="خیر"> خیر</label>
+            <div class="form-group">
+                <label>🔧 آیا تمایلی دارید متخصص تجهیزات را برایتان فراهم کند؟</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="expertRequest" value="بله" required> بله</label>
+                    <label><input type="radio" name="expertRequest" value="خیر"> خیر</label>
+                </div>
             </div>
-        </div>
 
-        <!-- بخش دزدگیر (رادیو باتن) -->
-        <div class="form-group">
-            <label>🚨 سیستم دزدگیر مورد نظر:</label>
-            <div class="radio-group">
-                <label><input type="radio" name="alarmType" value="هوشمند سیم‌کارتی" required> دزدگیر هوشمند سیم‌کارتی</label>
-                <label><input type="radio" name="alarmType" value="معمولی"> دزدگیر معمولی</label>
+            <div class="form-group">
+                <label>🚨 سیستم دزدگیر مورد نظر:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="alarmType" value="هوشمند سیم‌کارتی" required> دزدگیر هوشمند سیم‌کارتی</label>
+                    <label><input type="radio" name="alarmType" value="معمولی"> دزدگیر معمولی</label>
+                </div>
             </div>
-        </div>
-        
-        <!-- بخش آدرس -->
-        <div class="form-group">
-            <label for="address">📍 آدرس دقیق:</label>
-            <div class="input-container">
-                <input type="text" id="address" name="address" placeholder="آدرس کامل محل بازدید" required>
-                <span class="input-icon">📍</span>
+
+            <div class="form-group">
+                <label for="address">📍 آدرس دقیق:</label>
+                <div class="input-container">
+                    <input type="text" id="address" name="address"
+                           placeholder="آدرس کامل محل بازدید" required>
+                    <span class="input-icon">📍</span>
+                </div>
             </div>
+        </form>
+    </div>
+
+    <section class="contact-links" aria-label="ارسال درخواست بازدید">
+        <h2>ارسال درخواست از طریق</h2>
+        <div class="contact-actions">
+            <button type="button" class="contact-btn telegram-btn" id="sendTelegram"
+                    aria-label="ارسال درخواست با تلگرام">
+                <span class="contact-icon" aria-hidden="true">➤</span>
+                <span>تلگرام</span>
+            </button>
+            <button type="button" class="contact-btn whatsapp-btn" id="sendWhatsApp"
+                    aria-label="ارسال درخواست با واتساپ">
+                <span class="contact-icon" aria-hidden="true">◉</span>
+                <span>واتساپ</span>
+            </button>
+            <button type="button" class="contact-btn sms-btn" id="sendSms"
+                    aria-label="ارسال درخواست با پیامک">
+                <span class="contact-icon" aria-hidden="true">✉</span>
+                <span>پیامک</span>
+            </button>
         </div>
+    </section>
 
-        <!-- دکمه ارسال (که قبلاً حذف شده بود و اکنون اضافه شد) -->
-        <button type="submit">ارسال فرم به تکنسین🚀</button>
-    </form>
-</div>
+    <script>
+        const visitForm = document.getElementById('visitForm');
+        const contactNumber = '989300908581';
 
-<script>
-    // منطق جاوا اسکریپت (بدون تغییر در بخش رفع اشکال)
-    document.addEventListener('DOMContentLoaded', function() {
-        // این بخش برای اطمینان از اینکه فرم به درستی لود می‌شود، بدون تغییر باقی می‌ماند.
-    });
+        function buildVisitMessage() {
+            const cams = document.getElementById('cams').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
 
-    document.getElementById('visitForm').addEventListener('submit', function(event) {
-        // **رفع مشکل ۱ و ۲: جلوگیری از ریست و باز کردن واتساپ**
-        event.preventDefault(); // توقف ریست شدن فرم
+            const locations = Array.from(
+                document.querySelectorAll('input[name="location"]:checked')
+            ).map(item => item.value);
 
-        // 1. جمع‌آوری داده‌ها
-        const cams = document.getElementById('cams').value;
-        const phone = document.getElementById('phone').value;
-        const address = document.getElementById('address').value;
-        
-        // محل نصب (چک‌باکس)
-        const locationChecks = Array.from(document.querySelectorAll('input[name="location"]:checked'))
-                                   .map(cb => cb.value);
-        const locationText = locationChecks.length > 0 ? locationChecks.join('، ') : 'هیچ موردی انتخاب نشده است';
+            const locationText = locations.length
+                ? locations.join('، ')
+                : 'انتخاب نشده';
 
-        // انتخاب شده‌های رادیو باتن
-        const expertRequestElement = document.querySelector('input[name="expertRequest"]:checked');
-        const expertRequest = expertRequestElement ? expertRequestElement.value : 'انتخاب نشده';
+            const expertElement = document.querySelector(
+                'input[name="expertRequest"]:checked'
+            );
+            const alarmElement = document.querySelector(
+                'input[name="alarmType"]:checked'
+            );
 
-        const alarmElement = document.querySelector('input[name="alarmType"]:checked');
-        const alarmText = alarmElement ? alarmElement.value : 'انتخاب نشده';
-
-        // 2. ساختار پیام واتساپ
-        const messageText = `
-درخواست بازدید – شرکت امن نگر 🗓️
-
-*مشخصات اولیه*
-📹 تعداد دوربین: ${cams || 'وارد نشده'}
-📞 تلفن: ${phone || 'وارد نشده'}
-
-*محل نصب*
+            return `درخواست بازدید فنی – امن نگر 🗓️
+مشخصات اولیه
+📹 تعداد دوربین: ${cams}
+📞 شماره تماس مشتری: ${phone}
+محل نصب
 🏠 محل: ${locationText}
+گزینه‌های خدماتی
+🔧 تأمین تجهیزات توسط شرکت: ${expertElement ? expertElement.value : 'انتخاب نشده'}
+🚨 سیستم دزدگیر: ${alarmElement ? alarmElement.value : 'انتخاب نشده'}
+محل بازدید
+📍 آدرس: ${address}`;
+        }
 
-*گزینه‌های خدماتی*
-🔧 تجهیزات را شرکت فراهم کند: ${expertRequest}
-🚨 سیستم دزدگیر: ${alarmText}
+        function validateVisitForm() {
+            return visitForm.reportValidity();
+        }
 
-*محل بازدید*
-📍 آدرس: ${address || 'وارد نشده'}
-        `.trim();
+        document.getElementById('sendWhatsApp').addEventListener('click', function () {
+            if (!validateVisitForm()) return;
+            const message = encodeURIComponent(buildVisitMessage());
+            window.open(
+                `https://wa.me/${contactNumber}?text=${message}`,
+                '_blank',
+                'noopener'
+            );
+        });
 
-        // 3. ساخت لینک واتساپ و باز کردن آن
-        const whatsAppNumber = '989300908581'; // **حتماً شماره صحیح شرکت را اینجا قرار دهید**
-        const encodedMessage = encodeURIComponent(messageText);
-        const whatsAppLink = `https://api.whatsapp.com/send?phone=${whatsAppNumber}&text=${encodedMessage}`;
+        document.getElementById('sendTelegram').addEventListener('click', function () {
+            if (!validateVisitForm()) return;
+            const message = encodeURIComponent(buildVisitMessage());
 
-        // باز کردن لینک واتساپ در تب جدید
-        window.open(whatsAppLink, '_blank');
-    });
-</script>
+            // باز کردن چت با آیدی اختصاصی امن نگر در برنامه تلگرام
+            window.location.href =
+                `tg://resolve?domain=Aryaguardsystem&text=${message}`;
+        });
 
+        document.getElementById('sendSms').addEventListener('click', function () {
+            if (!validateVisitForm()) return;
+            const message = encodeURIComponent(buildVisitMessage());
+            window.location.href = `sms:+${contactNumber}?body=${message}`;
+        });
+    </script>
 </body>
 </html>
